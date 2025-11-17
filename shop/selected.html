@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Items</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1 class="shop-title">Selected Items</h1>
+        <p class="shop-subtitle">Items for Syam Shop</p>
+    </header>
+
+    <main class="container">
+        <a href="index.html" class="button back-btn">
+            <i class="fas fa-arrow-left"></i> Back to List
+        </a>
+
+        <section class="card share-export-section">
+            <h2><i class="fas fa-share-alt"></i> Share & Export</h2>
+            <div class="export-buttons">
+                <button class="button success-btn" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel"></i> Export to Excel (.xlsx)
+                </button>
+                <button class="button secondary-btn" onclick="exportToNotepad()">
+                    <i class="fas fa-file-alt"></i> Download TXT (.txt)
+                </button>
+                <button class="button whatsapp-btn" onclick="shareViaWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Share via WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <section id="selectedListSection" class="card">
+            <h2 id="selectedItemsTitle"><i class="fas fa-check-double"></i> Your Selected Items (0)</h2>
+            <ul id="selectedItemList">
+                </ul>
+            <p id="emptyMessage" class="empty-list-msg" style="display: none;">
+                No items have been selected yet.
+            </p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Shop - Item List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1 class="shop-title">Shop</h1>
+        <p class="shop-subtitle">Syam Shop</p>
+    </header>
+
+    <main class="container">
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search items..." onkeyup="filterItems()">
+            <a href="selected.html" id="viewSelectedBtn" class="button primary-btn">
+                <i class="fas fa-shopping-cart"></i> View Selected (<span id="selectedCount">0</span>)
+            </a>
+        </div>
+
+        <section id="addItemSection" class="card">
+            <h2><i class="fas fa-plus-circle"></i> Add New Item</h2>
+            <form id="addItemForm">
+                <div class="input-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="input-group">
+                    <label for="itemImage">Item Image / Capture</label>
+                    <input type="file" 
+                           id="itemImage" 
+                           accept="image/*" 
+                           capture="environment" 
+                           aria-describedby="file-instructions">
+                    <small id="file-instructions" style="display:block; margin-top: 5px; color: #666;">
+                        (Choose file or open camera on mobile)
+                    </small>
+                </div>
+                <button type="submit" class="button secondary-btn">
+                    <i class="fas fa-save"></i> Save Item
+                </button>
+            </form>
+        </section>
+
+        <section id="itemListSection" class="card">
+            <h2><i class="fas fa-list-ul"></i> Item List</h2>
+            <ul id="itemList">
+                </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
